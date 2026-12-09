@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>UNIHIKER</title>
+</head>
+
+
+
+
+<script src="{{ url_for('static', filename='jquery-3.6.0.min.js') }}"></script>
+
+<script>
+    function setHref() {
+        document.getElementById('jupyterNotebook').href = window.location.protocol + "//" + window.location.hostname + ":8888/";
+        document.getElementById('siotlable').href = window.location.protocol + "//" + window.location.hostname + ":8080/";
+
+    }
+</script>
+
+<body onload="setHref()">
+    <h2>
+        <img alt="行空板" src="{{ url_for('static', filename='images/logo.png') }}">
+        行空板
+    </h2>
+
+        <a href="/" id="jupyterNotebook">Jupyter Notebook</a>
+
+        <script>
+            $(function() {
+                $.getJSON('/jupyter', function(data) {
+                    $('#jupyterSwitch').prop('value', data.status);
+                });
+
+                $('#jupyterSwitch').click(function() {
+                    if($('#jupyterSwitch').val() == 'disabled'){
+                        $('#jupyterSwitch').prop('value', 'enabling');
+                        $.getJSON('/jupyter', {"enable": "true"})
+                    }
+                    else if($('#jupyterSwitch').val() == 'enabled'){
+                        $('#jupyterSwitch').prop('value', 'disabling');
+                        $.getJSON('/jupyter', {"enable": "flase"})
+                    }
+
+                    $('#jupyterSwitch').prop('disabled', true);
+
+                    var jupyterTimer = setInterval(function() {
+                        $.getJSON('/jupyter', function(data) {
+                            if (data.status == "disabled"){
+                                $('#jupyterSwitch').prop('value', data.status);
+                                $('#jupyterSwitch').prop('disabled', false);
+                                clearInterval(jupyterTimer)
+                            }
+                            else if(data.status == "enabled"){
+                                $('#jupyterSwitch').prop('value', data.status);
+                                $('#jupyterSwitch').prop('disabled', false);
+                                clearInterval(jupyterTimer)
+                            }
+                        });
+                    }, 1000);
+                });
+            });
+        </script>
+
+
+        <input id="jupyterSwitch" type="button" value="disabled" />
+
+          
+    </br>
+
+
+
+    <a href="/" id="siotlable">SIoT</a>
+
+    <script>
+        $(function() {
+            $.getJSON('/siot', function(data) {
+                $('#siotSwitch').prop('value', data.status);
+            });
+
+            $('#siotSwitch').click(function() {
+                if($('#siotSwitch').val() == 'disabled'){
+                    $('#siotSwitch').prop('value', 'enabling');
+                    $.getJSON('/siot', {"enable": "true"})
+                }
+                else if($('#siotSwitch').val() == 'enabled'){
+                    $('#siotSwitch').prop('value', 'disabling');
+                    $.getJSON('/siot', {"enable": "flase"})
+                }
+
+                $('#siotSwitch').prop('disabled', true);
+
+                var siotTimer = setInterval(function() {
+                    $.getJSON('/siot', function(data) {
+                        if (data.status == "disabled"){
+                            $('#siotSwitch').prop('value', data.status);
+                            $('#siotSwitch').prop('disabled', false);
+                            clearInterval(siotTimer)
+                        }
+                        else if(data.status == "enabled"){
+                            $('#siotSwitch').prop('value', data.status);
+                            $('#siotSwitch').prop('disabled', false);
+                            clearInterval(siotTimer)
+                        }
+                    });
+                }, 1000);
+            });
+        });
+    </script>
+
+
+    <input id="siotSwitch" type="button" value="disabled" />
+
+      
+</br>
+
+
+
+
+    <h3>
+        <label id="wifiCurrent">Wifi status: unknown</label>
+    </h3>
+
+
+    <label for="ssidSelect">SSID:</label>
+    <select id="ssidSelect" name="ssid">
+    </select>
+    <input id="wifiScan" type="button" value="scan" />
+
+    <script>
+        $(function() {
+
+            var wifiStatusTimer = setInterval(function() {
+                    $.getJSON('/wifi/status', function(data) {
+                        if(data.status == "connected"){
+                            $('#wifiCurrent').text("Wifi status: connected. SSID:" + data.result + " IP:" + data.ip)
+                            clearInterval(wifiStatusTimer)
+                        }
+                        else if(data.status == "unconnected"){
+                            $('#wifiCurrent').text("Wifi status: unconnected")
+                            clearInterval(wifiStatusTimer)
+                        }
+
+                        
+                    });
+                }, 3000);
+
+
+            $('#wifiScan').click(function() {
+                $('#wifiScan').prop('value', 'scanning');
+                $('#wifiScan').prop('disabled', true);
+                var timer = setInterval(function() {
+                    $.getJSON('/wifi/scan', function(data) {
+                        if (data.status == "finish"){
+                            $("#ssidSelect").empty();
+                            $.each(data.ssid, function (index, value) {
+                                console.log(value);
+                                $('#ssidSelect').append($('<option>', { 
+                                    value: value,
+                                    text : value
+                                }));
+                            });
+                            $('#wifiScan').prop('value', 'scan');
+                             $('#wifiScan').prop('disabled', false);
+                            clearInterval(timer)
+                        }
+                    });
+                }, 1000);
+            });
+            $('#wifiScan').click()
+        });
+
+    </script>
+
+    </br> 
+
+    <label for="password">Password:</label>
+    <input id="password" type="password" name="password" autocomplete="off">
+    <input id="wifiConnect" type="button" name="wifiConnect" value="connect">
+
+    <p id="wifiStatus"> </p>
+
+    <script>
+        $(function() {
+            $('#wifiConnect').click(function() {
+                $('#wifiStatus').text("")
+                if ($('#wifiConnect').val() == 'stop') {
+                    clearInterval(timer)
+                    $.getJSON('/wifi/connect', {
+                        ssid: $('#ssidSelect').val(),
+                        password: $('#password').val(),
+                        stop: $('#wifiConnect').val()
+                    })
+                    $('#wifiConnect').prop('value', 'connect');
+                }
+                else{
+                    $('#wifiConnect').prop('value', 'connecting');
+                    $('#wifiConnect').prop('disabled', true);
+                    timer = setInterval(function() {
+                        $.getJSON('/wifi/connect', {
+                            ssid: $('#ssidSelect').val(),
+                            password: $('#password').val()
+                        }, function(data) {
+                            if (data.status == "finish"){
+                                console.log(data);
+                                $('#wifiConnect').prop('value', 'reconnect');
+                                $('#wifiConnect').prop('disabled', false);
+                                $('#wifiStatus').text(data.result)
+                                clearInterval(timer)
+                            }
+                            if (data.status == "busy" && data.result != ""){
+                                $('#wifiConnect').prop('value', 'stop');
+                                $('#wifiConnect').prop('disabled', false);
+                                $('#wifiStatus').text(data.result)
+                            }
+                        });
+                    }, 1000);
+                }
+            });
+        });
+
+    </script>
+
+
+<h3>Upload File:</h3>
+
+<input type="file" id="uploadfile" name="NewCsvUpload">
+
+<label for="uploadFolder">Folder Name:</label>
+<input type="text" id="uploadFolder" name="fname" value="upload">
+
+<input id="upload" type="button" value="upload" />
+<input id="remove" type="button" value="remove" />
+
+<p id="uploadStatus"> </p>
+
+<script>
+
+    $(function() {
+        $('#remove').click(function() {
+            $.getJSON('/removeLabel', {
+                folder: $('#uploadFolder').val(),
+            }, function(data) {
+                $('#uploadStatus').text(data.status)
+            });
+        });
+        $('#upload').click(function() {
+            $('#uploadStatus').text(" ")
+            var form_data = new FormData();
+            form_data.append('file', $('#uploadfile').prop('files')[0]);
+            form_data.append('folder', $('#uploadFolder').val());
+
+            $.ajax({
+                type: 'POST',
+                url:  '/uploadLabel',
+                data: form_data,
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function(data) {
+                    $('#uploadStatus').text(data.status)
+                },
+            });
+        });
+    });
+
+
+</script>
+
+
+</body>
+</html>

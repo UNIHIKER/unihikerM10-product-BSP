@@ -1,0 +1,15 @@
+# 系统 python3.11：pyboardUI / pyboardWeb / Jupyter
+# 拉取: ./rootfs/product/fetch-pip311-offline.sh
+# Jupyter 用经典 Notebook 6：Notebook 7 基于 JupyterLab，在 RK3308 上启动和打开页面都很慢。
+# notebook 6.5 要求 jupyter-client<8，pip 会相应选 ipykernel 6。用户代码跑在 Python 3.12 的内核里。
+psutil
+flask
+# netifaces 无 aarch64 轮子，qemu chroot 内编 C 扩展会失败；改由 apt: python3-netifaces
+waitress
+ttkbootstrap
+flask_cors
+python-periphery
+Cython
+packaging
+Pillow
+notebook<7

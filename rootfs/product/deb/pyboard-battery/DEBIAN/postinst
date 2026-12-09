@@ -1,0 +1,15 @@
+#!/bin/sh
+
+#mv /tmp/rk3308-i2c1.dtbo /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rk3308-i2c1.dtbo
+#
+#rslt=`cat /boot/uEnv.txt | sed -n 's/^overlays=.*$/&/gp'|grep rk3308-i2c1`
+#echo $rslt
+#
+#if [ -n "$rslt" ]
+#then
+#	echo "have configured rk3308-i2c1"
+#else
+#	echo "append rk3308-i2c1"
+#	cat /boot/uEnv.txt | sed "s/^overlays=.*$/& rk3308-i2c1/g" > /boot/uEnv.txt.tmp
+#	mv /boot/uEnv.txt.tmp /boot/uEnv.txt
+#fi

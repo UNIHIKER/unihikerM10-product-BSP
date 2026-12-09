@@ -1,0 +1,15 @@
+{
+    "latestVersion": {
+        "standard": {
+            "updateToVersion": "v0.1.7-rc"
+        },
+        "test": {
+            "updateToVersion": "v0.1.8-test"
+        }
+    },
+    "specialCase": {
+        "v0.1.7-old": {
+            "updateToVersion": "v0.1.7-rc"
+        }
+    }
+} 

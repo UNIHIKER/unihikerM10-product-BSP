@@ -1,0 +1,18 @@
+# BusyBox 1.37.0 — reconstructed config guidance
+
+The shipped binary is BusyBox v1.37.0 (AArch64).
+
+Checked in:
+
+- `busybox-1.37.0.applets.txt` — full `--list` from the shipped binary
+- `busybox-1.37.0.initramfs-symlinks.txt` — applets linked in product initramfs
+- `gen-busybox-config.sh` — builds a starting `.config` from upstream 1.37.0
+
+```bash
+curl -LO https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+tar xf busybox-1.37.0.tar.bz2
+./oss-sources/gen-busybox-config.sh ./busybox-1.37.0
+# then cross-build static aarch64 and compare --list
+```
+
+When a verified `.config` exists, commit it as `busybox-1.37.0.config`.

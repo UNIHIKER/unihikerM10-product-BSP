@@ -1,0 +1,4 @@
+本目录仅保留 macOS 刷机工具。
+
+upgrade_tool/
+  upgrade_tool_v2.13_for_mac.zip —— macOS 下 USB 烧录 / 升级

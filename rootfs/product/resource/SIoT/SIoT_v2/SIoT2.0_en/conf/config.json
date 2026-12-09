@@ -1,0 +1,22 @@
+{
+  "workerNum": 4096,
+  "host": "0.0.0.0",
+  "port": "1883",
+  "httpPort": "8080",
+  "tlsHost": "0.0.0.0",
+  "tlsPort": "8883",
+  "wsPath": "/ws",
+  "wsPort": "1888",
+  "wsTLS": false,
+  "tlsInfo": {
+    "verify": true,
+    "caFile": "ssl/ca/ca.pem",
+    "certFile": "ssl/server/cert.pem",
+    "keyFile": "ssl/server/key.pem"
+  },
+  "plugins": {
+    "auth": "authlocal",
+    "bridge": "local"
+  },
+  "debug": true
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+#rm -f /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rk3308-i2c1.dtbo
+#
+#cat /boot/uEnv.txt | sed "/overlays=/{s/rk3308-i2c1//g}" > /boot/uEnv.txt.tmp
+#mv /boot/uEnv.txt.tmp /boot/uEnv.txt

@@ -1,0 +1,329 @@
+参数名称,配置值,有效值,Unit,参数说明,参数说明_EN,属性
+ddr2_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),DDR2
+lp2_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),LPDDR2
+ddr3_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),DDR3
+lp3_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),LPDDR3
+ddr4_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),DDR4
+lp4_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),LPDDR4
+lp4x_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),LPDDR4X
+lp5_freq,,,MHz,DDR初始化频率(FSP_0频率),DDR initial frequency(FSP_0),LPDDR5
+,,,,,,
+uart id,,,——,串口ID，0xf=关闭串口打印,uart number,COMMON
+uart iomux,,,——,串口IOMUX,uart iomux info,COMMON
+uart baudrate,,115200|1500000,bps,串口波特率，支持115200或1500000,"uart baudrate, support 115200 and 1500000",COMMON
+,,,,,,
+sr_idle,,,clk cycle,空闲配置的DRAM clock cycle数后自动进入self refresh，0=关闭该功能,auto self-refresh mode delay time.0=disable,COMMON
+pd_idle,,,clk cycle,空闲配置的DRAM clock cycle数后自动进入power down，0=关闭该功能,auto power-down mode delay time.0=disable,COMMON
+,,,,,,
+first scan channel,,,——,最先探测的channel,,COMMON
+channel mask,,,——,channel mask,,COMMON
+stride type,,,——,交织粒度,,COMMON
+standby_idle,,,——,空闲配置的DRAM clock cycle数后自动进入standby，0=关闭该功能,,COMMON
+,,,,,,
+ext_temp_ref_en,,0|1,——,使能0.5x刷新,enable the extended temperature refresh which is 0.5x refresh operation in all time.,COMMON
+link_ecc_en,,0|1,——,使能link ecc,enable read/write link ecc,COMMON
+per_bank_ref_en,,0|1,——,使能per bank refresh,enable per bank refresh,COMMON
+derate_en,,0|1,——,使能derate功能(LP2/LP3/LP4/LP4X/LP5有效),enable derate function of the LP2/LP3/LP4/LP4X/LP5,COMMON
+auto_precharge_en,,0|1,——,使能auto precharge,enable the DDR auto precharge,COMMON
+res_space_remap_all,,0|1,——,使能寄存器地址空间重映射到DDR内存空间(大于4GB)。使能后，PCIE可以使用。,enable wrap all registers space(include res_space_remap_portion enable space) to DDR memory space. This space would be place in larger than 4GB.The PCIE can be used when set to 1 in RK3588.,COMMON
+res_space_remap_portion,,0|1,——,使能PCIE寄存器地址空间重映射为DDR内存空间(不大于4GB)。使能后，PCIE不能使用。,"enable remap the part of registers to DDR memory space(will not larger than 4GB).It is PCIE and some reserved space in RK3588, and the PCIE can not be used when set to 1.",COMMON
+rd_vref_scan_en,,0|1,——,使能read vref扫描,enable vref scan and use scanning result for read.,COMMON
+wr_vref_scan_en,,0|1,——,使能write vref扫描,enable vref scan and use scanning result for write.,COMMON
+eye_2d_scan_en,,0|1,——,使能vref和skew 2D眼图扫描,"enable 2D eye scanning for debug purpose, vref and skew eye scanning.",COMMON
+,,,,,,
+dis_train_print,,0|1,——,关闭data training相关打印信息,disabled print training information,COMMON
+,,,,,,
+ssmod_downspread,,,——,"展频downspread设置,方向设置，0=Down spread;1=Center spread","ssmod work mode. 0: down spread, 1: center spread.",COMMON
+ssmod_div,,,——,"展频div设置,分频器频率",Divider required to set the modulation frequency.,COMMON
+ssmod_spread,,,——,"展频spread设置,范围(%=0.1*SPREAD[4:0])",spread amplitude % = 0.1 * ssmod_spread,COMMON
+,,,,,,
+ddr_2t,,0|1,——,使能DDR 2T模式,ddr 2T timing mode. ,COMMON
+,,,,,,
+pstore_base_addr,,,——,"pstore buffer基地址，pstore_base_addr << 16, 64kB对齐。用于保存ddr bin log到last log。","The pstore buffer base address: pstore_base_addr << 16, 64kB align.It is define the addr and size to save ddrbin log for last log.",COMMON
+pstore_buf_size,,,——,pstore buffer大小，pstroe_buf_size * 4KB。用于保存ddr bin log到last log。,The pstore buffer size: pstroe_buf_size * 4KB.It is define the addr and size to save ddrbin log for last log.,COMMON
+uboot_log_en,,0|1,——,使能pstore uboot log。,enable pstore uboot log.,COMMON
+atf_log_en,,0|1,——,使能pstore atf log。,enable pstore atf log.,COMMON
+optee_log_en,,0|1,——,使能pstore optee log。,enable pstore optee log.,COMMON
+spl_log_en,,0|1,——,使能pstore spl log。,enable pstore spl log.,COMMON
+tpl_log_en,,0|1,——,使能pstore tpl log。,enable pstore tpl log.,COMMON
+,,,,,,
+pageclose,,0|1,——,使能pageclose,enable pageclose.,COMMON
+boot_fsp,,0|1|2|3,——,完成DDR初始化后进入系统的DDR频率(F0/F1/F2/F3)。,"The number of ddr freq to boot system. 0 means fsp0, 1 means fsp1, 2 means fsp2, 3 means fsp3, ",COMMON
+,,,,,,
+ddr2_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,DDR2
+ddr2_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,DDR2
+ddr2_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,DDR2
+ddr2_f4_freq_mhz,,,MHz,预留,reserved,DDR2
+ddr2_f5_freq_mhz,,,MHz,预留,reserved,DDR2
+phy_ddr2_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,DDR2
+phy_ddr2_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,DDR2
+phy_ddr2_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,DDR2
+ddr2_dq_drv_when_odten_ohm,,0|1,——,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,DDR2
+phy_ddr2_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,DDR2
+phy_ddr2_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,DDR2
+phy_ddr2_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,DDR2
+ddr2_dq_drv_when_odtoff_ohm,,0|1,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,DDR2
+phy_ddr2_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,DDR2
+ddr2_odt_ohm,,0|50|75|150,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,DDR2
+phy_ddr2_odt_pull_up_en,,0|1,——,使能PHY上拉ODT,enable PHY pull up odt.,DDR2
+phy_ddr2_odt_pull_dn_en,,0|1,——,使能PHY下拉ODT,enable PHY pull down odt.,DDR2
+phy_ddr2_odten_freq_mhz,,,ohm,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,DDR2
+ddr2_odten_freq_mhz,,,ohm,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,DDR2
+phy_ddr2_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,DDR2
+phy_ddr2_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,DDR2
+phy_ddr2_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,DDR2
+phy_ddr2_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,DDR2
+phy_ddr2_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,DDR2
+phy_ddr2_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,DDR2
+,,,,,,
+ddr3_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,DDR3
+ddr3_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,DDR3
+ddr3_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,DDR3
+ddr3_f4_freq_mhz,,,MHz,预留,reserved,DDR3
+ddr3_f5_freq_mhz,,,MHz,预留,reserved,DDR3
+phy_ddr3_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,DDR3
+phy_ddr3_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,DDR3
+phy_ddr3_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,DDR3
+ddr3_dq_drv_when_odten_ohm,,0|34|40,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,DDR3
+phy_ddr3_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,DDR3
+phy_ddr3_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,DDR3
+phy_ddr3_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,DDR3
+ddr3_dq_drv_when_odtoff_ohm,,0|34|40,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,DDR3
+phy_ddr3_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,DDR3
+ddr3_odt_ohm,,0|40|60|120,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,DDR3
+phy_ddr3_odt_pull_up_en,,0|1,——,使能PHY上拉ODT,enable PHY pull up odt.,DDR3
+phy_ddr3_odt_pull_dn_en,,0|1,——,使能PHY下拉ODT,enable PHY pull down odt.,DDR3
+phy_ddr3_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,DDR3
+ddr3_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,DDR3
+phy_ddr3_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,DDR3
+phy_ddr3_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,DDR3
+phy_ddr3_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,DDR3
+phy_ddr3_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,DDR3
+phy_ddr3_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,DDR3
+phy_ddr3_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,DDR3
+,,,,,,
+ddr4_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,DDR4
+ddr4_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,DDR4
+ddr4_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,DDR4
+ddr4_f4_freq_mhz,,,MHz,预留,reserved,DDR4
+ddr4_f5_freq_mhz,,,MHz,预留,reserved,DDR4
+phy_ddr4_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,DDR4
+phy_ddr4_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,DDR4
+phy_ddr4_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,DDR4
+ddr4_dq_drv_when_odten_ohm,,0|34|48,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,DDR4
+phy_ddr4_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,DDR4
+phy_ddr4_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,DDR4
+phy_ddr4_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,DDR4
+ddr4_dq_drv_when_odtoff_ohm,,0|34|48,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,DDR4
+phy_ddr4_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,DDR4
+ddr4_odt_ohm,,0|34|40|48|60|80|120|240,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,DDR4
+phy_ddr4_odt_pull_up_en,,0|1,——,使能PHY上拉ODT,enable PHY pull up odt.,DDR4
+phy_ddr4_odt_pull_dn_en,,0|1,——,使能PHY下拉ODT,enable PHY pull down odt.,DDR4
+phy_ddr4_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,DDR4
+ddr4_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,DDR4
+phy_ddr4_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,DDR4
+phy_ddr4_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,DDR4
+phy_ddr4_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,DDR4
+phy_ddr4_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,DDR4
+phy_ddr4_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,DDR4
+phy_ddr4_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,DDR4
+,,,,,,
+lp2_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,LPDDR2
+lp2_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,LPDDR2
+lp2_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,LPDDR2
+lp2_f4_freq_mhz,,,MHz,预留,reserved,LPDDR2
+lp2_f5_freq_mhz,,,MHz,预留,reserved,LPDDR2
+phy_lp2_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,LPDDR2
+phy_lp2_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,LPDDR2
+phy_lp2_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,LPDDR2
+lp2_dq_drv_when_odten_ohm,,0|34|40|48|60|80|120,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,LPDDR2
+phy_lp2_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,LPDDR2
+phy_lp2_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,LPDDR2
+phy_lp2_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,LPDDR2
+lp2_dq_drv_when_odtoff_ohm,,0|34|40|48|60|80|120,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,LPDDR2
+phy_lp2_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,LPDDR2
+lp2_odt_ohm,,,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,LPDDR2
+phy_lp2_odt_pull_up_en,,0|1,——,使能PHY上拉ODT,enable PHY pull up odt.,LPDDR2
+phy_lp2_odt_pull_dn_en,,0|1,——,使能PHY下拉ODT,enable PHY pull down odt.,LPDDR2
+phy_lp2_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,LPDDR2
+lp2_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,LPDDR2
+phy_lp2_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,LPDDR2
+phy_lp2_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,LPDDR2
+phy_lp2_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,LPDDR2
+phy_lp2_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,LPDDR2
+phy_lp2_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,LPDDR2
+phy_lp2_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,LPDDR2
+,,,,,,
+lp3_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,LPDDR3
+lp3_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,LPDDR3
+lp3_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,LPDDR3
+lp3_f4_freq_mhz,,,MHz,预留,reserved,LPDDR3
+lp3_f5_freq_mhz,,,MHz,预留,reserved,LPDDR3
+phy_lp3_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,LPDDR3
+phy_lp3_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,LPDDR3
+phy_lp3_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,LPDDR3
+lp3_dq_drv_when_odten_ohm,,0|34|48,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,LPDDR3
+phy_lp3_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,LPDDR3
+phy_lp3_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,LPDDR3
+phy_lp3_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,LPDDR3
+lp3_dq_drv_when_odtoff_ohm,,0|34|48,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,LPDDR3
+phy_lp3_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,LPDDR3
+lp3_odt_ohm,,0|60|120|240,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,LPDDR3
+phy_lp3_odt_pull_up_en,,0|1,——,使能PHY上拉ODT,enable PHY pull up odt.,LPDDR3
+phy_lp3_odt_pull_dn_en,,0|1,——,使能PHY下拉ODT,enable PHY pull down odt.,LPDDR3
+phy_lp3_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,LPDDR3
+lp3_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,LPDDR3
+phy_lp3_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,LPDDR3
+phy_lp3_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,LPDDR3
+phy_lp3_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,LPDDR3
+phy_lp3_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,LPDDR3
+phy_lp3_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,LPDDR3
+phy_lp3_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,LPDDR3
+,,,,,,
+lp4_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,LPDDR4
+lp4_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,LPDDR4
+lp4_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,LPDDR4
+lp4_f4_freq_mhz,,,MHz,预留,reserved,LPDDR4
+lp4_f5_freq_mhz,,,MHz,预留,reserved,LPDDR4
+phy_lp4_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,LPDDR4
+phy_lp4_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,LPDDR4
+phy_lp4_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,LPDDR4
+lp4_dq_drv_when_odten_ohm,,0|40|48|60|80|120|240,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,LPDDR4
+phy_lp4_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,LPDDR4
+phy_lp4_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,LPDDR4
+phy_lp4_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,LPDDR4
+lp4_dq_drv_when_odtoff_ohm,,0|40|48|60|80|120|240,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,LPDDR4
+phy_lp4_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,LPDDR4
+lp4_odt_ohm,,0|40|48|60|80|120|240,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,LPDDR4
+lp4_ca_odt_ohm,,0|40|48|60|80|120|240,ohm,DRAM端CMD/ADDR ODT强度,The DRAM CMD/ADDR ODT strength(write direction).,LPDDR4
+lp4_drv_pu_cal_odten,,0|1,——,"Pull-up Calibration Point(ODT enable),0=VDQ/2.5;1=VDDQ/3","Pull-up Calibration Point(ODT enable),0=VDQ/2.5;1=VDDQ/3",LPDDR4
+lp4_drv_pu_cal_odtoff,,0|1,——,"Pull-up Calibration Point(ODT disable),0=VDQ/2.5;1=VDDQ/3","Pull-up Calibration Point(ODT disable),0=VDQ/2.5;1=VDDQ/3",LPDDR4
+phy_lp4_drv_pull_dn_en_odten,,0|1,——,使能PHY驱动强度下拉(ODT enable),enable PHY pull down driver strength when odt on.,LPDDR4
+phy_lp4_drv_pull_dn_en_odtoff,,0|1,——,使能PHY驱动强度下拉(ODT disable),enable PHY pull down driver strength when odt off.,LPDDR4
+phy_lp4_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,LPDDR4
+lp4_dq_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,LPDDR4
+phy_lp4_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,LPDDR4
+phy_lp4_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,LPDDR4
+phy_lp4_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,LPDDR4
+phy_lp4_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,LPDDR4
+phy_lp4_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,LPDDR4
+phy_lp4_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,LPDDR4
+lp4_ca_odten_freq_mhz,,,MHz,DRAM端CMD/ADDR ODT enable频率，大于配置频率则使能ODT,The DRAM odt(CMD/ADDR) enable when larger than this frequency.,LPDDR4
+phy_lp4_cs_drv_odten,,,ohm,SOC端CS驱动强度(ODT enable),The PHY CS driver strength(write direction) when DRAM odt on.,LPDDR4
+phy_lp4_cs_drv_odtoff,,,ohm,SOC端CS驱动强度(ODT disable),The PHY CS driver strength(write direction) when DRAM odt off.,LPDDR4
+lp4_odte_ck,,0|1,——,"dram端CK ODT termination,0=disbale;1=enable","The DRAM CK ODT termination,0=disbale;1=enable",LPDDR4
+lp4_odte_cs_en,,0|1,——,"dram端CS ODT termination,0=disbale;1=enable","The DRAM CS ODT termination,0=disbale;1=enable",LPDDR4
+lp4_odtd_ca_en,,0|1,——,"dram端CA ODT termination,0=enable;1=disable","The DRAM CA ODT termination,0=enable;1=disable",LPDDR4
+phy_lp4_dq_vref_when_odten,,,xx.x%,SOC端DQ/DQS VREF(ODT enable),The PHY VrefDQ when PHY odt on.,LPDDR4
+lp4_dq_vref_when_odten,,100-420,xx.x%,DRAM端DQ/DQS VREF(ODT enable),The DRAM VrefDQ when DRAM DQ/DQS odt on.,LPDDR4
+lp4_ca_vref_when_odten,,100-420,xx.x%,DRAM端CMD/ADDR VREF(ODT enable),The DRAM VrefCA when DRAM CA odt on.,LPDDR4
+phy_lp4_dq_vref_when_odtoff,,,xx.x%,SOC端DQ/DQS VREF(ODT disable),The PHY VrefDQ when PHY odt off.,LPDDR4
+lp4_dq_vref_when_odtoff,,100-420,xx.x%,DRAM端DQ/DQS VREF(ODT disable),The DRAM VrefDQ when DRAM DQ/DQS odt off.,LPDDR4
+lp4_ca_vref_when_odtoff,,100-420,xx.x%,DRAM端CMD/ADDR VREF(ODT disable),The DRAM VrefCA when DRAM CA odt off.,LPDDR4
+,,,,,,
+ddr2_bytes_map,,,——,byte map,byte map,DDR2
+ddr3_bytes_map,,,——,byte map,byte map,DDR3
+ddr4_bytes_map,,,——,byte map,byte map,DDR4
+lp2_bytes_map,,,——,byte map,byte map,LPDDR2
+lp3_bytes_map,,,——,byte map,byte map,LPDDR3
+lp4_bytes_map,,,——,byte map,byte map,LPDDR4
+lp3_dq0_7_map,,,——,dq map,dq map,LPDDR3
+lp2_dq0_7_map,,,——,dq map,dq map,LPDDR2
+ddr4_cs0_dq0_dq15_map,,,——,dq map,dq map,DDR4
+ddr4_cs0_dq16_dq31_map,,,——,dq map,dq map,DDR4
+ddr4_cs1_dq0_dq15_map,,,——,dq map,dq map,DDR4
+ddr4_cs1_dq16_dq31_map,,,——,dq map,dq map,DDR4
+,,,,,,
+lp4x_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,LPDDR4X
+lp4x_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,LPDDR4X
+lp4x_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,LPDDR4X
+lp4x_f4_freq_mhz,,,MHz,预留,reserved,LPDDR4X
+lp4x_f5_freq_mhz,,,MHz,预留,reserved,LPDDR4X
+phy_lp4x_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,LPDDR4X
+phy_lp4x_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,LPDDR4X
+phy_lp4x_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,LPDDR4X
+lp4x_dq_drv_when_odten_ohm,,0|40|48|60|80|120|240,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,LPDDR4X
+phy_lp4x_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,LPDDR4X
+phy_lp4x_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,LPDDR4X
+phy_lp4x_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,LPDDR4X
+lp4x_dq_drv_when_odtoff_ohm,,0|40|48|60|80|120|240,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,LPDDR4X
+phy_lp4x_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,LPDDR4X
+lp4x_odt_ohm,,0|40|48|60|80|120|240,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,LPDDR4X
+lp4x_ca_odt_ohm,,0|40|48|60|80|120|240,ohm,DRAM端CMD/ADDR ODT强度,The DRAM CMD/ADDR ODT strength(write direction).,LPDDR4X
+lp4x_drv_pu_cal_odten,,0|1,——,"Pull-up Calibration Point(ODT enable),0=VDDQ*0.6;1=VDDQ*0.5","Pull-up Calibration Point(ODT enable),0=VDDQ*0.6;1=VDDQ*0.5",LPDDR4X
+lp4x_drv_pu_cal_odtoff,,0|1,——,"Pull-up Calibration Point(ODT disable),0=VDDQ*0.6;1=VDDQ*0.5","Pull-up Calibration Point(ODT disable),0=VDDQ*0.6;1=VDDQ*0.5",LPDDR4X
+phy_lp4x_drv_pull_dn_en_odten,,0|1,——,使能PHY驱动强度下拉(ODT enable),enable PHY pull down driver strength when odt on.,LPDDR4X
+phy_lp4x_drv_pull_dn_en_odtoff,,0|1,——,使能PHY驱动强度下拉(ODT disable),enable PHY pull down driver strength when odt off.,LPDDR4X
+phy_lp4x_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,LPDDR4X
+lp4x_dq_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,LPDDR4X
+phy_lp4x_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,LPDDR4X
+phy_lp4x_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,LPDDR4X
+phy_lp4x_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,LPDDR4X
+phy_lp4x_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,LPDDR4X
+phy_lp4x_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,LPDDR4X
+phy_lp4x_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,LPDDR4X
+lp4x_ca_odten_freq_mhz,,,MHz,DRAM端CMD/ADDR ODT enable频率，大于配置频率则使能ODT,The DRAM odt(CMD/ADDR) enable when larger than this frequency.,LPDDR4X
+phy_lp4x_cs_drv_odten,,,ohm,SOC端CS驱动强度(ODT enable),The PHY CS driver strength(write direction) when DRAM odt on.,LPDDR4X
+phy_lp4x_cs_drv_odtoff,,,ohm,SOC端CS驱动强度(ODT disable),The PHY CS driver strength(write direction) when DRAM odt off.,LPDDR4X
+lp4x_odte_ck,,0|1,——,"dram端CK ODT termination,0=enable;1=disbale","The DRAM CK ODT termination,0=enable;1=disbale",LPDDR4X
+lp4x_odte_cs_en,,0|1,——,"dram端CS ODT termination,0=enable;1=disable","The DRAM CS ODT termination,0=enable;1=disbale",LPDDR4X
+lp4x_odtd_ca_en,,0|1,——,"dram端CA ODT termination,0=enable;1=disable","The DRAM CA ODT termination,0=enable;1=disable",LPDDR4X
+phy_lp4x_dq_vref_when_odten,,,xx.x%,SOC端DQ/DQS VREF(ODT enable),The PHY VrefDQ when PHY odt on.,LPDDR4X
+lp4x_dq_vref_when_odten,,150-629,xx.x%,DRAM端DQ/DQS VREF(ODT enable),The DRAM VrefDQ when DRAM DQ/DQS odt on.,LPDDR4X
+lp4x_ca_vref_when_odten,,150-629,xx.x%,DRAM端CMD/ADDR VREF(ODT enable),The DRAM VrefCA when DRAM CA odt on.,LPDDR4X
+phy_lp4x_dq_vref_when_odtoff,,,xx.x%,SOC端DQ/DQS VREF(ODT disable),The PHY VrefDQ when PHY odt off.,LPDDR4X
+lp4x_dq_vref_when_odtoff,,150-629,xx.x%,DRAM端DQ/DQS VREF(ODT disable),The DRAM VrefDQ when DRAM DQ/DQS odt off.,LPDDR4X
+lp4x_ca_vref_when_odtoff,,150-629,xx.x%,DRAM端CMD/ADDR VREF(ODT disable),The DRAM VrefCA when DRAM CA odt off.,LPDDR4X
+,,,,,,
+lp5_f1_freq_mhz,,,MHz,DDR FSP_1频率，用于变频,DDR FSP_1 frequency,LPDDR5
+lp5_f2_freq_mhz,,,MHz,DDR FSP_2频率，用于变频,DDR FSP_2 frequency,LPDDR5
+lp5_f3_freq_mhz,,,MHz,DDR FSP_3频率，用于变频,DDR FSP_3 frequency,LPDDR5
+lp5_f4_freq_mhz,,,MHz,预留,reserved,LPDDR5
+lp5_f5_freq_mhz,,,MHz,预留,reserved,LPDDR5
+phy_lp5_dq_drv_when_odten_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT enable),The PHY DQ/DQS driver strength(write direction) when DRAM odt on.,LPDDR5
+phy_lp5_ca_drv_when_odten_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT enable),The PHY CMD/ADDR driver strength when DRAM odt on. ,LPDDR5
+phy_lp5_clk_drv_when_odten_ohm,,,ohm,SOC端clock驱动强度(ODT enable),The PHY clock driver strength when DRAM odt on.,LPDDR5
+lp5_dq_drv_when_odten_ohm,,0|40|48|60|80|120|240,ohm,DRAM端DQ/DQS驱动强度(ODT enable),DRAM DQ/DQS driver strength(read direction) when PHY odt on.,LPDDR5
+phy_lp5_dq_drv_when_odtoff_ohm,,,ohm,SOC端DQ/DQS驱动强度(ODT disable),The PHY DQ/DQS driver strength(write direction) when DRAM odt off.,LPDDR5
+phy_lp5_ca_drv_when_odtoff_ohm,,,ohm,SOC端CMD/ADDR驱动强度(ODT disable),The PHY CMD/ADDR driver strength when DRAM odt off.,LPDDR5
+phy_lp5_clk_drv_when_odtoff_ohm,,,ohm,SOC端clock驱动强度(ODT disable),The PHY clock driver strength when DRAM odt off.,LPDDR5
+lp5_dq_drv_when_odtoff_ohm,,0|40|48|60|80|120|240,ohm,DRAM端DQ/DQS驱动强度(ODT disable),The DRAM DQ/DQS driver strength(read direction) when PHY odt off.,LPDDR5
+phy_lp5_odt_ohm,,,ohm,SOC端ODT强度,The PHY ODT strength(read direction).,LPDDR5
+lp5_odt_ohm,,0|40|48|60|80|120|240,ohm,DRAM端ODT强度,The DRAM ODT strength(write direction).,LPDDR5
+lp5_ca_odt_ohm,,0|40|48|60|80|120|240,ohm,DRAM端CMD/ADDR ODT强度,The DRAM CMD/ADDR ODT strength(write direction).,LPDDR5
+lp5_drv_pu_cal_odten,,,——,——,——,LPDDR5
+lp5_drv_pu_cal_odtoff,,,——,——,——,LPDDR5
+phy_lp5_drv_pull_dn_en_odten,,,——,使能PHY驱动强度下拉(ODT enable),enable PHY pull down driver strength when odt on.,LPDDR5
+phy_lp5_drv_pull_dn_en_odtoff,,,——,使能PHY驱动强度下拉(ODT disable),enable PHY pull down driver strength when odt off.,LPDDR5
+phy_lp5_odten_freq_mhz,,,MHz,SOC端ODT enable频率，大于配置频率则使能ODT,The PHY odt enable when larger than this frequency.,LPDDR5
+lp5_dq_odten_freq_mhz,,,MHz,DRAM端DQ/DQS ODT enable频率，大于配置频率则使能ODT,The DRAM odt(DQ/DQS) enable when larger than this frequency.,LPDDR5
+phy_lp5_dq_sr_when_odten,,,——,DQ/DQS slew rate(ODT enable),The PHY DQ/DQS slew rate when odt on.,LPDDR5
+phy_lp5_ca_sr_when_odten,,,——,CMD/ADDR slew rate(ODT enable),The PHY CMD/ADDR slew rate when odt on.,LPDDR5
+phy_lp5_clk_sr_when_odten,,,——,clock slew rate(ODT enable),The PHY clock slew rate when odt on.,LPDDR5
+phy_lp5_dq_sr_when_odtoff,,,——,DQ/DQS slew rate(ODT disable),The PHY DQ/DQS slew rate when odt off.,LPDDR5
+phy_lp5_ca_sr_when_odtoff,,,——,CMD/ADDR slew rate(ODT disable),The PHY CMD/ADDR slew rate when odt off.,LPDDR5
+phy_lp5_clk_sr_when_odtoff,,,——,clock slew rate(ODT disable),The PHY clock slew rate when odt off.,LPDDR5
+lp5_ca_odten_freq_mhz,,,MHz,DRAM端CMD/ADDR ODT enable频率，大于配置频率则使能ODT,The DRAM odt(CMD/ADDR) enable when larger than this frequency.,LPDDR5
+lp5_wck_odt_en_freq,,,MHz,DRAM端WCK ODT enable频率，大于配置频率则使能ODT,The DRAM odt(WCK) enable when larger than this frequency.,LPDDR5
+lp5_wck_odt,,0|40|48|60|80|120|240,ohm,DRAM端WCK ODT强度,The DRAM WCK ODT strength(write direction).,LPDDR5
+phy_lp5_cs_drv_odten,,,ohm,SOC端CS驱动强度(ODT enable),The PHY CS driver strength(write direction) when DRAM odt on.,LPDDR5
+phy_lp5_cs_drv_odtoff,,,ohm,SOC端CS驱动强度(ODT disable),The PHY CS driver strength(write direction) when DRAM odt off.,LPDDR5
+lp5_odte_ck,,0|1,——,"dram端CK ODT termination,0=enable;1=disbale","The DRAM CK ODT termination,0=enable;1=disbale",LPDDR5
+lp5_odte_cs_en,,0|1,——,"dram端CS ODT termination,0=enable;1=disable","The DRAM CS ODT termination,0=enable;1=disbale",LPDDR5
+lp5_odtd_ca_en,,0|1,——,"dram端CA ODT termination,0=enable;1=disable","The DRAM CA ODT termination,0=enable;1=disable",LPDDR5
+lp5_nt_odt,,0|40|48|60|80|120|240,ohm,NT DQ ODT(NonTarget DQ Bus Receiver On-DieTermination),NT DQ ODT(NonTarget DQ Bus Receiver On-DieTermination),LPDDR5
+phy_lp5_dq_vref_when_odten,,,xx.x%,SOC端DQ/DQS VREF(ODT enable),The PHY VrefDQ when PHY odt on.,LPDDR5
+lp5_dq_vref_when_odten,,100-735,xx.x%,DRAM端DQ/DQS VREF(ODT enable),The DRAM VrefDQ when DRAM DQ/DQS odt on.,LPDDR5
+lp5_ca_vref_when_odten,,100-735,xx.x%,DRAM端CMD/ADDR VREF(ODT enable),The DRAM VrefCA when DRAM CA odt on.,LPDDR5
+phy_lp5_dq_vref_when_odtoff,,,xx.x%,SOC端DQ/DQS VREF(ODT disable),The PHY VrefDQ when PHY odt off.,LPDDR5
+lp5_dq_vref_when_odtoff,,100-735,xx.x%,DRAM端DQ/DQS VREF(ODT disable),The DRAM VrefDQ when DRAM DQ/DQS odt off.,LPDDR5
+lp5_ca_vref_when_odtoff,,100-735,xx.x%,DRAM端CMD/ADDR VREF(ODT disable),The DRAM VrefCA when DRAM CA odt off.,LPDDR5
+,,,,,,
+ch_mask0,,,——,channel hash mask,channel hash mask,COMMON
+ch_mask1,,,——,channel hash mask,channel hash mask,COMMON
+bank_mask0,,,——,bank hash mask,bank hash mask,COMMON
+bank_mask1,,,——,bank hash mask,bank hash mask,COMMON
+bank_mask2,,,——,bank hash mask,bank hash mask,COMMON
+bank_mask3,,,——,bank hash mask,bank hash mask,COMMON
+rank_mask0,,,——,rank hash mask,rank hash mask,COMMON
+rank_mask1,,,——,rank hash mask,rank hash mask,COMMON

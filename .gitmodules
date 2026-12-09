@@ -1,0 +1,12 @@
+[submodule "kernel"]
+	path = kernel
+	url = git@github.com:UNIHIKER/kernel.git
+	branch = unhikerM10-6.1.118-product
+[submodule "u-boot"]
+	path = u-boot
+	url = git@github.com:UNIHIKER/u-boot.git
+	branch = unihikerM10-product
+[submodule "rkbin"]
+	path = rkbin
+	url = git@github.com:UNIHIKER/rkbin.git
+	branch = master

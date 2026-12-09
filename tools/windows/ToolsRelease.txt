@@ -1,0 +1,7 @@
+本目录仅保留 Windows 刷机工具。
+
+upgrade_tool_v2.44.zip
+  upgrade_tool —— Windows 命令行 USB 烧录 / 升级
+
+说明：RKDevTool、驱动助手、PCBA、签名等产线/调试工具已移出本仓库，
+请按需从 Rockchip 官方 SDK/工具包获取。

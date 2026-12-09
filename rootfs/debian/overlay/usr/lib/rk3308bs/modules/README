@@ -1,0 +1,2 @@
+内核模块由内核编译写入 rootfs/product/modules，再导入 /lib/modules。
+不要在这里放预编译 ko，否则会进 extra/ 并盖住同名的内核模块。

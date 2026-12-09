@@ -1,0 +1,12 @@
+参数名称,配置值,有效值,Unit,参数说明,参数说明_EN,属性
+uart id,,,,,,
+uart iomux,,,,,,
+uart baudrate,,,,,,
+,,,,,,
+first scan channel,,,,,,
+channel mask,,,,,,
+stride type,,,,,,
+,,,,,,
+ssmod_downspread,,,,,,
+ssmod_div,,,,,,
+ssmod_spread,,,,,,

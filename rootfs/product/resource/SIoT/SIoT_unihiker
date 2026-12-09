@@ -1,0 +1,54 @@
+#!/bin/bash
+
+# Default values
+siotVersion="v1"
+languageConfig="zh-cn.json"
+
+configFile="/opt/unihiker/pyboardUI/config.cfg"
+
+# Check if config file exists
+if [ -f "$configFile" ]; then
+    # Load version and language from config file
+    siotVersion=$(grep -o '"siotVersion": "[^"]*' "$configFile" | grep -o '[^"]*$')
+    languageConfig=$(grep -o '"language": "[^"]*' "$configFile" | grep -o '[^"]*$')
+else
+    echo "Config file not found"
+    exit 1
+fi
+
+# Try to start the appropriate version of SIoT
+if [ "$siotVersion" == "v1" ]; then
+    if [ "$languageConfig" == "0" ] || [ "$languageConfig" == "zh-cn.json" ]; then
+        siotPath="/opt/unihiker/SIoT/SIoT_v1/SIoT1.0_cn/SIoT_unihiker"
+    else
+        siotPath="/opt/unihiker/SIoT/SIoT_v1/SIoT1.0_en/SIoT_unihiker"
+    fi
+    # Grant execute permission to SIoT executable file (if needed)
+    chmod +x "$siotPath"
+    # Try to start SIoT
+    "$siotPath" || { echo "Failed to start SIoT"; exit 1; }
+elif [ "$siotVersion" == "v2" ]; then
+    # v2 version's start command and path
+    if [ "$languageConfig" == "0" ] || [ "$languageConfig" == "zh-cn.json" ]; then
+        siotPath="/opt/unihiker/SIoT/SIoT_v2/SIoT2.0_cn"
+    else
+        siotPath="/opt/unihiker/SIoT/SIoT_v2/SIoT2.0_en"
+    fi
+    # Navigate to v2 version directory
+    cd "$siotPath"
+    # Grant execute permission to main executable file (if needed)
+    chmod +x ./main
+    # Try to start v2 version of SIoT
+    ./main -c "$siotPath/conf/config.json" || { echo "Failed to start SIoT"; exit 1; }
+else
+    echo "Unsupported SIoT version or version not found in config.cfg"
+    exit 1
+fi
+
+# Reload systemd user instance configuration
+systemctl --user daemon-reload
+# Restart SIoT service
+systemctl --user restart SIoT
+# Check SIoT service status
+systemctl --user status SIoT
+echo "Restarted SIoT service"

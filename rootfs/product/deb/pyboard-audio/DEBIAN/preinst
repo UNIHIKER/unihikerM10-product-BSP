@@ -1,0 +1,9 @@
+#!/bin/sh
+
+#if [ -f "/boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rockpis-amic.dtbo" ];then
+#	echo "rm rockpis-amic.dtbo"
+#	rm /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rockpis-amic.dtbo
+#else
+#	echo "have no rockpis-amic.dtbo"
+#fi
+

@@ -1,0 +1,16 @@
+#!/bin/sh
+
+#mv /tmp/rockpis-amic.dtbo /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rockpis-amic.dtbo
+
+#rslt=`cat /boot/uEnv.txt | sed -n 's/^overlays=.*$/&/gp'|grep rockpis-amic`
+#echo $rslt
+#
+#if [ -n "$rslt" ]
+#then
+#	echo "have configured rockpis-amic"
+#else
+#	echo "append rockpis-amic"
+#	cat /boot/uEnv.txt | sed "s/^overlays=.*$/& rockpis-amic/g" > /boot/uEnv.txt.tmp
+#	mv /boot/uEnv.txt.tmp /boot/uEnv.txt
+#fi
+systemctl restart alsa-restore.service

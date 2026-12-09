@@ -1,0 +1,5 @@
+# 板载 gpio-keys 只有 KEY_A/KEY_B 时，udev 默认只打 ID_INPUT_KEY，
+# 没有 ID_INPUT_KEYBOARD，Xorg libinput 的 MatchIsKeyboard 不会接管。
+# 强制标成键盘后，板键以 keysym a/b 进入 X，供 PyboardUI / pygame 示例共用。
+ACTION=="add|change", KERNEL=="event*", ATTRS{name}=="gpio-keys", \
+  ENV{ID_INPUT}="1", ENV{ID_INPUT_KEY}="1", ENV{ID_INPUT_KEYBOARD}="1"

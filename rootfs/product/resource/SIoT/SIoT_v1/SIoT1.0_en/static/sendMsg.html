@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+	<!-- 最新版本的 Bootstrap 核心 CSS 文件 -->
+	<link rel="stylesheet" href="js/bootstrap/css/bootstrap.min.css" crossorigin="anonymous">
+	<script src="js/jquery-2.1.4.min.js" crossorigin="anonymous"></script>
+	<script src="js/jquery.cookie.min.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="css/style.css" crossorigin="anonymous">
+	<!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+	<script src="js/bootstrap/js/bootstrap.min.js" crossorigin="anonymous"></script>
+	<script src="js/vue.js"></script>
+	<script src="js/app.js"></script>
+	<title></title>
+	<meta name="description" />
+</head>
+
+<body class="no-skin">
+	<div class="container" id="appContainer">
+
+		<nav class="navbar navbar-default">
+			<div class="container-fluid">
+				<!-- Brand and toggle get grouped for better mobile display -->
+				<div class="navbar-header">
+					<a  target="_blank">
+						<div src="images/obloq_logo.png" class="navbar-brand"
+							style="background-color: rgb(0, 0, 0);padding: 16px 20px;color: #fff;">SIoT</div>
+					</a>
+
+				</div>
+
+				<!-- Collect the nav links, forms, and other content for toggling -->
+				<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+					<ul class="nav navbar-nav">
+						<li><a href="index.html">Project List</a></li>
+						<li><a href="devices.html">Device list</a></li>
+						<li class="active"><a href="sendMsg.html">Send message</a></li>
+
+
+					</ul>
+					<ul class="nav navbar-nav navbar-right">
+
+						<li><a href="#this" onclick="app.logout()"><span id="loginUserName"></span> Logout</a></li>
+					</ul>
+				</div><!-- /.navbar-collapse -->
+			</div><!-- /.container-fluid -->
+		</nav>
+
+
+		<form>
+			<div class="form-group">
+				<label for="exampleInputEmail1">Topic(ProjectID/DeviceName)</label>
+				<input type="text" :value="topic" class="form-control" value="" id="topic" placeholder="Topic(ProjectID/DeviceName)">
+			</div>
+			<div class="form-group">
+				<label for="exampleInputEmail1">message</label>
+				<input type="text" class="form-control" value="" id="msg" placeholder="message">
+				<p>(Adding a -> prefix to the message means that the message is a pure instruction message and will not be stored in the database. For example "->off")</p>
+ 
+			</div>
+			<button type="button" class="btn btn-default" @click="sendMsg">Send</button>
+
+		</form>
+
+	</div>
+</body>
+<script src="modules/sendMsg.js?v=1"></script>
+
+</html>

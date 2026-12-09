@@ -1,0 +1,12 @@
+# RK3308BS SDK Makefile（与 RK3576 用法一致）
+
+.PHONY: all help
+
+all:
+	@./build.sh all
+
+help:
+	@./build.sh help
+
+%:
+	@./build.sh $@

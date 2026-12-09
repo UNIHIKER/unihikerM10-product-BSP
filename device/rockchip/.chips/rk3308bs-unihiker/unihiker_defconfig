@@ -1,0 +1,43 @@
+# RK3308BS Unihiker 板级配置（source 后生效）
+# 切换: ./build.sh unihiker_defconfig
+
+RK_CHIP_FAMILY=rk3308bs
+RK_CHIP=rk3308bs
+RK_BOARD=unihiker
+RK_DEFCONFIG=unihiker_defconfig
+
+# ---------- U-Boot ----------
+# 与 u-boot 目录下手动编译一致：evb-rk3308 + make.sh
+RK_UBOOT_USE_DEVICE_CONFIG=n
+RK_UBOOT_CONFIG_FILE=u-boot/config
+RK_UBOOT_DEFCONFIG=evb-rk3308
+# Loader：与共享 UNIHIKER/rkbin(master) 对齐（uart0 emmc_sd DDR v2.10 + usbplug v1.46）
+RK_LOADER_INI=RK3308MINIALL_UART0.ini
+# TF LBA64 idbloader：同上 DDR + miniloader v1.43
+RK_IDBLOADER_INI=RK3308_IDBLOADER_UART0.ini
+
+# ---------- Kernel ----------
+RK_KERNEL_USE_DEVICE_CONFIG=y
+RK_KERNEL_CONFIG_FILE=kernel/config
+RK_KERNEL_DEFCONFIG=rk3308_linux_defconfig
+# 可选配置片段（merge 到 .config）
+RK_KERNEL_CFG_FRAGMENTS=rk3308bs_mipi_display.config
+RK_KERNEL_DTS=rk3308bs-unihikerM10
+
+# Recovery：独立精简配置（功能少于 boot，体积更小）
+RK_KERNEL_RECOVERY_USE_DEVICE_CONFIG=y
+RK_KERNEL_RECOVERY_CONFIG_FILE=kernel/config_recovery
+RK_KERNEL_RECOVERY_FRAGMENTS=kernel/recovery.fragment.config
+RK_KERNEL_RECOVERY_DTS=rk3308bs-unihikerM10-recovery
+
+# ---------- 固件 / 分区 ----------
+RK_PARAMETER_FILE=parameter-8G.txt
+RK_PACKAGE_FILE=package-file
+RK_BOOT_IMG_SIZE_MB=112
+RK_RECOVERY_IMG_SIZE_MB=50
+
+# ---------- Initramfs（boot 与 recovery 分开）----------
+RK_INITRAMFS_BOOT_DIR=initramfs
+RK_INITRAMFS_BOOT_IMAGE=initramfs.cpio.gz
+RK_INITRAMFS_RECOVERY_DIR=initramfs_recovery
+RK_INITRAMFS_RECOVERY_IMAGE=initramfs_recovery.cpio.gz

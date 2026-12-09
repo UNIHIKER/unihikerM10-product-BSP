@@ -1,0 +1,8 @@
+#!/bin/sh
+#DIRECTORY="/lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen"
+#rm -f /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen/ns2009.ko
+#
+#if [ "`ls -A $DIRECTORY`"="" ]; then
+#  rm -rf /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen
+#fi
+#rm -f /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rk3308-i2c2.dtbo

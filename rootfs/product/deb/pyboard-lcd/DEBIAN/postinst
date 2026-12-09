@@ -1,0 +1,34 @@
+#!/bin/sh
+
+#dir="/lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen"
+#if [ ! -d $dir ]; then
+#        mkdir "$dir"
+#fi
+#
+#mv /tmp/ns2009.ko /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen/ns2009.ko
+#mv /tmp/rk3308-i2c2.dtbo /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rk3308-i2c2.dtbo
+#
+#rslt=`cat /boot/uEnv.txt | sed -n 's/^overlays=.*$/&/gp'|grep rk3308-i2c2`
+#echo $rslt
+#
+#if [ -n "$rslt" ]
+#then
+#	echo "have configured rk3308-i2c2"
+#else
+#	echo "append rk3308-i2c2"
+#	cat /boot/uEnv.txt | sed "s/^overlays=.*$/& rk3308-i2c2/g" > /boot/uEnv.txt.tmp
+#	mv /boot/uEnv.txt.tmp /boot/uEnv.txt
+#fi
+#
+#rslt=`cat /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/modules.dep | sed -n 's/ns2009.*$/&/gp'|grep "ns2009"`
+#echo $rslt
+#if [ -n "$rslt" ]
+#then
+#	echo "have configured ns2009.ko"
+#else
+#	echo "insert ns2009.ko"
+#	cat /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/modules.dep | sed '/ads7846.*$/a kernel/drivers/input/touchscreen/ns2009.ko:' > /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/modules.dep.tmp
+#	mv /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/modules.dep.tmp /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/modules.dep
+#	depmod -a $(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')
+#fi
+sed -i '$a\export TSLIB_CALIBFILE=/etc/pointercal' /etc/profile 

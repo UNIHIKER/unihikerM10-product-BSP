@@ -1,0 +1,83 @@
+{
+  "version": "0.5.0",
+  "packages_tag": "packages-v0.5.0",
+  "assets": [
+    {
+      "kind": "apt",
+      "file": "apt-001.7z",
+      "sha256": "36bcb894a862ff49ea22013bee8714384ad7b0ba61324abcfe73c63d8e639944",
+      "size": 305080013,
+      "dest": "rootfs/product/packages/apt-offline/"
+    },
+    {
+      "kind": "apt",
+      "file": "apt-002.7z",
+      "sha256": "280ca5228d2427c43f7a39052eeac2cc0bfe2443da9a2d62b31e0b8c25f4429e",
+      "size": 234577428,
+      "dest": "rootfs/product/packages/apt-offline/"
+    },
+    {
+      "kind": "pip311",
+      "file": "pip311-001.7z",
+      "sha256": "51cbb7d7770946afd2694717acb6bbe56c1b0a4ba6a12ec79396b1587e999290",
+      "size": 69096925,
+      "dest": "rootfs/product/packages/pip311-offline/"
+    },
+    {
+      "kind": "pip312",
+      "file": "pip312-001.7z",
+      "sha256": "32c5b28771e7bf5b4a1d87a2ec25d36ffde35340593f5977a327e8b6f65aefbb",
+      "size": 314192665,
+      "dest": "rootfs/product/packages/pip312-offline/"
+    },
+    {
+      "kind": "pip312",
+      "file": "pip312-002.7z",
+      "sha256": "4b0a68e6ffb90e5a016d69821a840567d78e7cd6bbd1b6bd385db76363cadaca",
+      "size": 296533174,
+      "dest": "rootfs/product/packages/pip312-offline/"
+    },
+    {
+      "kind": "pip312",
+      "file": "pip312-003.7z",
+      "sha256": "f59fa8dc532191f62ed9b9fa6d913d0ac3f695e207a25fdeba8e552eb6748f5a",
+      "size": 70490933,
+      "dest": "rootfs/product/packages/pip312-offline/"
+    },
+    {
+      "kind": "pip312",
+      "file": "pip312-004.7z",
+      "sha256": "59dbbd5aba98aa41450a07ca70e38b6ba1b9c9e6f425c4010f0d557dda61d2d2",
+      "size": 259533375,
+      "dest": "rootfs/product/packages/pip312-offline/"
+    },
+    {
+      "kind": "pip312",
+      "file": "pip312-005.7z",
+      "sha256": "653c4f34fa2aa41763301cee0ab3f3f327eee113d09fe12fa5909ec5f2c1d168",
+      "size": 306604173,
+      "dest": "rootfs/product/packages/pip312-offline/"
+    },
+    {
+      "kind": "pyenv",
+      "file": "pyenv-offline.tar.gz",
+      "sha256": "63bce8ad3a9ee2ea686d09a7ba5174aa256765964e1d3048af95c5e114c5f53a",
+      "size": 3000642,
+      "dest": "rootfs/product/packages/"
+    },
+    {
+      "kind": "python",
+      "file": "python-3.12.unihiker.tar.gz",
+      "sha256": "b10173c822f7233714a67f1599773da99cfb7f59900831e5de463e7f1ff00014",
+      "size": 95608849,
+      "dest": "rootfs/product/packages/"
+    },
+    {
+      "kind": "siot",
+      "file": "SIoT042.tar.gz",
+      "sha256": "62ccf5c2df9f8c05c01fa35431cd5aa3c45adda31e3894b53344e5fe5b7a7b18",
+      "size": 47502910,
+      "dest": "rootfs/product/packages/"
+    }
+  ]
+}

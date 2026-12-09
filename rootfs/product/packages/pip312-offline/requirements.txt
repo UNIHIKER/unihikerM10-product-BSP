@@ -1,0 +1,73 @@
+# pyenv python3.12 用户库（与 upgrade.sh pip312 列表对应）
+# 拉取: ./rootfs/product/fetch-pip312-offline.sh
+requests
+opencv-python
+scikit-learn
+pygame
+tensorflow
+pyaudio
+# pybluez 常无 aarch64 轮子，可选
+# pybluez
+PyBluez-updated
+pyttsx3
+sympy
+pyphysicssandbox
+vpython
+pgzero
+beautifulsoup4
+xlrd
+xlsxwriter
+pandas
+jieba
+wordcloud
+qrcode
+myqr
+pyecharts
+imageio
+pillow
+scikit-image
+pynput
+easygui
+bluepy
+schedule
+pyautogui
+# PyAutoGUI 传递依赖：fetch 对无 aarch64 wheel 的包用 --no-deps 下 sdist，须显式列出
+pymsgbox
+pytweening
+pyscreeze
+pygetwindow
+pyrect
+mouseinfo
+pyperclip
+python3-xlib
+scrapy
+pymysql
+django
+imutils
+statsmodels
+# Jupyter Notebook 服务端只装在 python3.11；3.12 只保留内核 ipykernel
+ipykernel
+matplotlib
+seaborn
+df-xfyun-speech
+pywebio
+baidu-aip
+opencv-contrib-python
+pyzbar
+dominate
+pypinyin
+onnxruntime
+webssh
+xlwt
+pydub
+siot
+nmcli
+# netifaces 无 aarch64 轮子；netifaces2 提供同名模块 + manylinux aarch64 wheel
+netifaces2
+model-mp-core
+model-mp-io
+PyYAML
+# 需要系统 -dev，upgrade.sh 在恢复 sources.list 之后再装
+dbus-python
+pycairo
+PyGObject==3.44.2

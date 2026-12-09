@@ -1,0 +1,251 @@
+#!/bin/busybox sh
+
+# 精简高效的 overlayfs init 脚本
+# 依赖于 uboot 传递正确的设备参数
+
+# 创建挂载点（Git 不跟踪空目录；干净 clone 后 cpio 里可能没有 proc/sys）
+mkdir -p /proc /sys /dev /rootmnt /overlaymnt /new_root
+
+# 早期挂载
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+
+# 设置路径
+export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+
+# 解析内核参数（简化版）
+parse_cmdline() {
+    echo "Parsing kernel command line..."
+    
+    for x in $(cat /proc/cmdline); do
+        case $x in
+            boot=*)           BOOT_DEV=${x#boot=} ;;
+            root=*)           ROOT_DEV=${x#root=} ;;
+            rootfstype=*)     ROOT_FS=${x#rootfstype=} ;;
+            rootflags=*)      ROOT_FLAGS=${x#rootflags=} ;;
+            overlay=*)        OVERLAY_DEV=${x#overlay=} ;;
+            overlayfstype=*)  OVERLAY_FS=${x#overlayfstype=} ;;
+            ro)               READONLY=1 ;;
+            rw)               READONLY=0 ;;
+            debug)            set -x ;;
+        esac
+    done
+
+    # 设置默认值
+    : ${ROOT_FS:=ext4}
+    : ${OVERLAY_FS:=ext4}
+    : ${INIT_PROGRAM:=/sbin/init}
+    : ${READONLY:=1}
+}
+
+# 等待设备出现（应对设备初始化延迟）
+wait_for_device() {
+    local dev=$1
+    local timeout=5
+    local count=0
+    
+    while [ $count -lt $timeout ]; do
+        if [ -e $dev ]; then
+            return 0
+        fi
+        echo "Waiting for $dev..."
+        sleep 1
+        count=$((count + 1))
+    done
+    return 1
+}
+
+# 挂载根文件系统
+mount_root() {
+    local opts=""
+    [ "$READONLY" = "1" ] && opts="ro"
+    [ -n "$ROOT_FLAGS" ] && opts="$opts,$ROOT_FLAGS"
+    
+    wait_for_device $ROOT_DEV || {
+        echo "ERROR: Root device $ROOT_DEV not found!"
+        return 1
+    }
+    
+    echo "Mounting root: $ROOT_DEV (${opts#,})"
+    mount -t $ROOT_FS -o "${opts#,}" $ROOT_DEV /rootmnt
+}
+
+# 挂载 overlay 文件系统（带格式检查）
+mount_overlay() {
+    wait_for_device $OVERLAY_DEV || {
+        echo "WARNING: Overlay device $OVERLAY_DEV not found, continuing without overlay"
+        return 1
+    }
+
+    # 检查 overlay 是否已被格式化
+    current_fs=$(blkid -o value -s TYPE $OVERLAY_DEV 2>/dev/null || echo "")
+    if [ -z "$current_fs" ]; then
+        echo "Overlay device is empty, formatting as $OVERLAY_FS..."
+        mkfs.$OVERLAY_FS -F $OVERLAY_DEV || emergency_shell
+    else
+        echo "Overlay device already formatted: $current_fs"
+    fi
+
+    echo "Mounting overlay: $OVERLAY_DEV"
+    mount -t $OVERLAY_FS $OVERLAY_DEV /overlaymnt
+
+    # 创建 overlay 目录结构
+    mkdir -p /overlaymnt/upper /overlaymnt/work
+
+    echo "Creating overlayfs"
+    mount -t overlay overlay -o lowerdir=/rootmnt,upperdir=/overlaymnt/upper,workdir=/overlaymnt/work /new_root
+}
+
+switch_root() {
+    echo "Switching to new root"
+    
+    # /boot 跟本次启动设备。boot= 由 boot.cmd 按实际启动盘写进 cmdline：
+    # eMMC mmcblk0p5，TF mmcblk1p5，U 盘 sda5/sdb5。
+    # systemd 252 在 /sys 只读时会丢掉 fstab 里所有 /dev 项，不会生成 boot.mount。
+    # 所以这里写 /etc/systemd/system/boot.mount，不依赖 fstab。
+    kmsg() {
+        echo "initramfs: $*" > /dev/kmsg 2>/dev/null || true
+        echo "initramfs: $*"
+    }
+
+    mkdir -p /new_root/boot
+    if [ -f /new_root/etc/fstab ]; then
+        grep -v '[[:space:]]/boot[[:space:]]' /new_root/etc/fstab > /new_root/etc/fstab.tmp 2>/dev/null || true
+        mv /new_root/etc/fstab.tmp /new_root/etc/fstab
+    fi
+    # 上次的 boot.mount 会由 systemd 接管，挂载丢失时可能把它卸掉。改用 oneshot。
+    rm -f /new_root/etc/systemd/system/boot.mount \
+          /new_root/etc/systemd/system/local-fs.target.wants/boot.mount \
+          /new_root/etc/systemd/system/boot-mount.service \
+          /new_root/etc/systemd/system/multi-user.target.wants/boot-mount.service
+
+    if [ -n "$BOOT_DEV" ]; then
+        kmsg "boot=$BOOT_DEV"
+        mkdir -p /new_root/etc/systemd/system/multi-user.target.wants
+        cat > /new_root/etc/systemd/system/boot-mount.service << EOF
+[Unit]
+Description=Mount boot partition
+DefaultDependencies=no
+After=systemd-udevd.service local-fs-pre.target
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/bin/mount -t vfat -o noatime ${BOOT_DEV} /boot
+EOF
+        ln -sfn ../boot-mount.service /new_root/etc/systemd/system/multi-user.target.wants/boot-mount.service
+        kmsg "wrote boot-mount.service for $BOOT_DEV"
+
+        # 必须在挪走 /proc 之前把挂载移到新根上。之后 mountpoint 读不到 /proc/mounts，会漏掉这一步。
+        if [ -b "$BOOT_DEV" ]; then
+            mkdir -p /bootmnt
+            if mount -t vfat -o noatime "$BOOT_DEV" /bootmnt 2>/mount.err; then
+                kmsg "mounted $BOOT_DEV"
+                if mount --move /bootmnt /new_root/boot 2>/mount.err; then
+                    kmsg "moved $BOOT_DEV onto /boot"
+                    # 没有 .fixed 时 resize-all 会卸掉 /boot 并尝试格式化。
+                    [ -e /new_root/boot/.fixed ] || : > /new_root/boot/.fixed
+                else
+                    kmsg "move boot mount failed: $(cat /mount.err 2>/dev/null)"
+                fi
+            else
+                kmsg "mount $BOOT_DEV failed: $(cat /mount.err 2>/dev/null)"
+            fi
+        else
+            kmsg "$BOOT_DEV is not a block device"
+        fi
+    else
+        kmsg "cmdline has no boot="
+    fi
+
+    # 移动挂载点
+    mount --move /dev /new_root/dev
+    mount --move /proc /new_root/proc
+    mount --move /sys /new_root/sys
+
+    # 清理。lower/upper 仍被 overlay 占用时 umount 会失败，忽略即可。
+    umount /overlaymnt 2>/dev/null || true
+    umount /rootmnt 2>/dev/null || true
+
+    # switch_root 移动 overlay 时，盖在 /boot 上的挂载会丢掉。
+    # 在 chroot 进新根之后、exec systemd 之前再挂一次。
+    cat > /new_root/sbin/unihiker-init << 'EOF'
+#!/bin/sh
+echo "unihiker-init: start" > /dev/kmsg
+boot=
+for x in $(cat /proc/cmdline); do
+    case $x in
+        boot=*) boot=${x#boot=} ;;
+    esac
+done
+if [ -n "$boot" ]; then
+    mkdir -p /boot
+    if grep -q ' /boot ' /proc/mounts; then
+        echo "unihiker-init: /boot already mounted ($boot)" > /dev/kmsg
+    elif mount -t vfat -o noatime "$boot" /boot; then
+        echo "unihiker-init: mounted $boot on /boot" > /dev/kmsg
+    else
+        echo "unihiker-init: mount $boot failed" > /dev/kmsg
+    fi
+else
+    echo "unihiker-init: no boot=" > /dev/kmsg
+fi
+exec /sbin/init
+EOF
+    chmod +x /new_root/sbin/unihiker-init
+    if [ -x /new_root/sbin/unihiker-init ]; then
+        exec switch_root /new_root /sbin/unihiker-init
+    fi
+    exec switch_root /new_root /sbin/init
+}
+
+# 紧急恢复shell
+emergency_shell() {
+    echo "=== Emergency Shell ==="
+    echo "Root device: $ROOT_DEV"
+    echo "Overlay device: $OVERLAY_DEV"
+    echo "Available block devices:"
+    ls /dev/sd* /dev/mmcblk* 2>/dev/null || true
+    exec /bin/sh
+}
+
+# 主流程
+main() {
+    # 创建目录结构
+    mkdir -p /rootmnt /overlaymnt /new_root
+    
+    # 解析参数
+    parse_cmdline
+    
+    echo "Root: $ROOT_DEV ($ROOT_FS)"
+    echo "Overlay: $OVERLAY_DEV ($OVERLAY_FS)"
+    echo "Init: $INIT_PROGRAM"
+    
+    # 挂载根文件系统
+    if ! mount_root; then
+        echo "Failed to mount root filesystem"
+        emergency_shell
+    fi
+    
+    # 挂载 overlay（可选）
+    if [ -n "$OVERLAY_DEV" ]; then
+        if ! mount_overlay; then
+            echo "Using root directly (no overlay)"
+            mount --move /rootmnt /new_root
+        fi
+    else
+        echo "No overlay specified, using root directly"
+        mount --move /rootmnt /new_root
+    fi
+    
+    # 切换到新根
+    switch_root
+}
+
+# 设置错误处理
+trap emergency_shell ERR
+
+# 执行主程序
+main

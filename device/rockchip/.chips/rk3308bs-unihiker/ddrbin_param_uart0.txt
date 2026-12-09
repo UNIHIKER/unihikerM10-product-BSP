@@ -1,0 +1,4 @@
+ddr3_freq=589
+uart id=0
+uart iomux=0
+uart baudrate=1500000

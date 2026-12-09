@@ -1,0 +1,13 @@
+Proprietary Binary / Firmware Notice
+====================================
+
+Certain files in this repository are proprietary binaries or firmware
+distributed by their respective vendors (for example Rockchip packaging and
+flash tools, and Realtek Bluetooth firmware).
+
+These materials are NOT licensed under the top-level GPL-2.0-only License of
+this repository. Recipients may use them only as permitted by the applicable
+vendor license or commercial agreement. Reverse engineering, unauthorized
+redistribution, or removal of copyright notices may be prohibited.
+
+See THIRD_PARTY_NOTICES.md for the component inventory.

@@ -1,0 +1,17 @@
+#!/bin/sh
+
+#if [ -f "/boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rk3308-i2c2.dtbo" ];then
+#	echo "rm rk3308-i2c2.dtbo"
+#	rm /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rk3308-i2c2.dtbo
+#else
+#	echo "have no rk3308-i2c2.dtbo"
+#fi
+#
+#
+#if [ -f "/lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen/ns2009.ko" ];then
+#	echo "rm ns2009.ko"
+#	rm /lib/modules/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/kernel/drivers/input/touchscreen/ns2009.ko
+#else
+#	echo "have no ns2009.ko"
+#fi
+

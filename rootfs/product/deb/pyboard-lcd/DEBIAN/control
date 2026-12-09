@@ -1,0 +1,9 @@
+Package: pyboard-lcd
+Version: 0.9
+Section: free
+Prioritt: optional
+Depends: libc6 (>= 2.17)
+Replaces: tsconf
+Architecture: arm64
+Maintainer: Hui Wang <ouki.wang@dfrobot.com>
+Description: pythonboard的液晶和触摸屏驱动服务程序

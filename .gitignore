@@ -1,0 +1,73 @@
+# repo 工具的元数据，不是产品源码
+.repo/
+
+# 编译输出
+output/
+old-img/
+release-inventory/
+
+# 编辑器
+.vscode/
+
+# external/rkwifibt 外置驱动和工具的编译产物，内核配置一变就会重编
+external/rkwifibt/**/*.o
+external/rkwifibt/**/.*.cmd
+external/rkwifibt/**/*.ko
+external/rkwifibt/**/*.mod
+external/rkwifibt/**/*.mod.c
+external/rkwifibt/**/modules.order
+external/rkwifibt/**/Module.symvers
+external/rkwifibt/tools/rtk_hciattach/rtk_hciattach
+
+# mk-initramfs.sh：公共源 initramfs/ + recovery-overlay/ → 两份 cpio
+initramfs/mk/initramfs.cpio.gz
+initramfs/mk/initramfs_recovery.cpio.gz
+initramfs/mk/initramfs_test.cpio.gz
+initramfs/mk/rootfs.tar
+initramfs/mk/menu/*.o
+initramfs/mk/menu/fb_menu
+initramfs/mk/initramfs/init.bak
+# recovery 组装暂存区（由脚本从公共源+overlay 生成，勿当源码）
+initramfs/mk/initramfs_recovery/
+
+# rockdev/：构建时自动生成的刷机兼容目录，勿提交（产物见 output/firmware/）
+rockdev/
+
+# Python 缓存和本地打出的 wheel
+__pycache__/
+rootfs/product/resource/unihiker_wifi/dist/
+
+# Debian 镜像产物；live-build 工程源在仓库内，构建缓存见 ubuntu-build-service/.gitignore
+rootfs/debian/binary/
+rootfs/debian/unihiker-rootfs.img
+rootfs/debian/linaro-rootfs.img
+
+# 大文件不进 git：基础 rootfs 归档（若本地有）；离线包走 packages-v* / fetch.sh
+rootfs/debian/unihiker-bookworm-base-arm64.tar.gz
+
+# 产品离线资源实体（配方文件仍进 git：manifest / requirements / packages.list / sources.list* / README）
+rootfs/product/packages/pyenv-offline.tar.gz
+rootfs/product/packages/python-3.12.unihiker.tar.gz
+rootfs/product/packages/SIoT042.tar.gz
+rootfs/product/packages/pip311-offline/**
+!rootfs/product/packages/pip311-offline/requirements.txt
+!rootfs/product/packages/pip311-offline/README.md
+rootfs/product/packages/pip312-offline/**
+!rootfs/product/packages/pip312-offline/requirements.txt
+!rootfs/product/packages/pip312-offline/README.md
+
+# apt 离线 deb 池（用 fetch-apt-offline.sh 拉取，勿整包进 git）
+rootfs/product/packages/apt-offline/*.deb
+
+# packages Release 打包/下载缓存（见 scripts/packages/）
+rootfs/product/packages/.release-staging/
+rootfs/product/packages/.download-cache/
+
+# 本地构建/排查杂项
+/log
+/unihiker-pypi-lib/
+
+# 本机绝对路径符号链接（由编译生成，勿提交）
+/Image
+rootfs/product/modules/*/build
+rootfs/product/modules/*/source

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unihiker-m10-network"
+dynamic = ["version"]
+description = "Wi-Fi and hotspot control for UNIHIKER M10 (NetworkManager / nmcli backend)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "DFRobot / UNIHIKER" },
+]
+keywords = ["unihiker", "m10", "wifi", "hotspot", "networkmanager", "nmcli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.unihiker.com/"
+Documentation = "https://www.unihiker.com/"
+
+[tool.setuptools]
+packages = ["unihiker_m10_network"]
+
+[tool.setuptools.dynamic]
+version = { attr = "unihiker_m10_network.__version__" }

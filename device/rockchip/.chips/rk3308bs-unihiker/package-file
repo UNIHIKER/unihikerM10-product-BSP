@@ -1,0 +1,10 @@
+# NAME	PATH
+package-file	package-file
+parameter	parameter.txt
+bootloader	MiniLoaderAll.bin
+uboot	uboot.img
+trust	trust.img
+misc	misc.img
+recovery recovery.img
+boot	boot.img
+rootfs	rootfs.img

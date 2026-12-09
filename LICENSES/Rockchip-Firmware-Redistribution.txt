@@ -1,0 +1,9 @@
+Rockchip firmware binaries (DDR/loader/trust and similar) that live in the
+rkbin git submodule are redistributed under the terms of rkbin/LICENSE in
+that submodule. That license typically allows use, copy, and distribute
+while prohibiting reverse engineering and removal of copyright notices.
+
+Rockchip host tools under tools/ (afptool, rkImageMaker, upgrade_tool,
+ddrbin_tool, etc.) are separate from rkbin and must not be assumed to
+use the same license text. Treat them as proprietary Rockchip SDK tools
+unless a specific license file accompanies them.

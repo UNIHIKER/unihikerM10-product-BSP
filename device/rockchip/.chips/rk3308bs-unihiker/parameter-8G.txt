@@ -1,0 +1,20 @@
+FIRMWARE_VER:1.0
+MACHINE_MODEL:RK3308
+MACHINE_ID:007
+MANUFACTURER: RK3308
+MAGIC: 0x5041524B
+ATAG: 0x00200800
+MACHINE: 3308
+CHECK_MASK: 0x80
+PWR_HLD: 0,0,A,0,1
+TYPE: GPT
+# 扇区 512B
+# recovery 50MiB(0x19000)@0x4800
+# swap    512MiB(0x100000)@0x1D800   ← recovery 之后；GPT 名 swap → mmcblk0p5
+# boot    112MiB(0x38000)@0x11D800   → p6
+# rootfs  8GiB(0x1000000)@0x155800   → p7
+# overlay grow@0x1155800             → p8
+# 修改本表后须完整烧录 update.img（含 parameter），否则 GPT 错位会导致启动失败
+# 已出货旧表（无 swap、boot=p5）不能用只刷 boot/rootfs 的 U 盘升级切换到本表
+CMDLINE:mtdparts=rk30xxnand:0x00001000@0x00002000(uboot),0x00001000@0x00003000(trust),0x00000800@0x00004000(misc),0x00019000@0x00004800(recovery),0x000100000@0x0001D800(swap),0x000038000@0x0011D800(boot),0x1000000@0x00155800(rootfs),-@0x1155800(overlayfs:grow)
+uuid:rootfs=2a975457-7408-4fda-bd37-22b8d2df5b6f

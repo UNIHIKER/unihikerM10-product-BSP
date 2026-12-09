@@ -1,0 +1,6 @@
+BusyBox upstream: applet list in-tree; tarball fetch not available from this host
+
+Maintainers should download when publishing a Release asset:
+  https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+and optionally attach it as oss-sources-busybox-1.37.0.tar.bz2 together with
+busybox-1.37.0.applets.txt / gen-busybox-config.sh output.

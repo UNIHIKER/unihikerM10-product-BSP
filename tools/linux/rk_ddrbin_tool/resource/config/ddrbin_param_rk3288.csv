@@ -1,0 +1,10 @@
+参数名称,配置值,有效值,Unit,参数说明,参数说明_EN,属性
+uart id,,,,,,
+uart iomux,,,,,,
+uart baudrate,,,,,,
+,,,,,,
+ddr_2t,,,,,,
+,,,,,,
+lp2_freq,,——,,,,
+ddr3_freq,,——,,,,
+lp3_freq,,——,,,,

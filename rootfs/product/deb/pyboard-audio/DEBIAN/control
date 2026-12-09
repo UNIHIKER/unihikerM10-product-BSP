@@ -1,0 +1,8 @@
+Package: pyboard-audio
+Version: 0.2
+Section: free
+Prioritt: optional
+Depends: alsa-utils (>= 1.1.8)
+Architecture: arm64
+Maintainer: Hui Wang <ouki.wang@dfrobot.com>
+Description: pythonboard录放音程序

@@ -1,0 +1,134 @@
+#!/bin/busybox sh
+
+# 精简高效的 overlayfs init 脚本
+# 依赖于 uboot 传递正确的设备参数
+
+# 创建挂载点（Git 不跟踪空目录；干净 clone 后 cpio 里可能没有 proc/sys）
+mkdir -p /proc /sys /dev /boot /overlaymnt /rootmnt /new_root
+
+# 早期挂载
+mount -t proc proc /proc 2>/dev/null || echo "Warning: Failed to mount /proc"
+mount -t sysfs sysfs /sys 2>/dev/null || echo "Warning: Failed to mount /sys"
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || echo "Warning: Failed to mount /dev"
+
+# 设置路径
+export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+
+# 解析内核参数（简化版）
+parse_cmdline() {
+    echo "Parsing kernel command line..."
+    
+    # 检查 /proc/cmdline 是否存在
+    if [ -f /proc/cmdline ]; then
+    for x in $(cat /proc/cmdline); do
+        case $x in
+            boot=*)           BOOT_DEV=${x#boot=} ;;
+            root=*)           ROOT_DEV=${x#root=} ;;
+            rootfstype=*)     ROOT_FS=${x#rootfstype=} ;;
+            rootflags=*)      ROOT_FLAGS=${x#rootflags=} ;;
+            overlay=*)        OVERLAY_DEV=${x#overlay=} ;;
+            overlayfstype=*)  OVERLAY_FS=${x#overlayfstype=} ;;
+            ro)               READONLY=1 ;;
+            rw)               READONLY=0 ;;
+            debug)            set -x ;;
+        esac
+    done
+    else
+        echo "Warning: /proc/cmdline not available, using defaults"
+    fi
+
+    # 设置默认值
+    : ${ROOT_FS:=ext4}
+    : ${OVERLAY_FS:=ext4}
+    : ${INIT_PROGRAM:=/sbin/init}
+    : ${READONLY:=1}
+}
+# 等待设备出现（应对设备初始化延迟）
+wait_for_device() {
+    local dev=$1
+    local timeout=5
+    local count=0
+    
+    while [ $count -lt $timeout ]; do
+        if [ -e $dev ]; then
+            return 0
+        fi
+        echo "Waiting for $dev..."
+        sleep 1
+        count=$((count + 1))
+    done
+    return 1
+}
+
+
+
+##########################################################################
+# 挂载 overlay 文件系统（带格式检查）
+mount_overlay() {
+    wait_for_device $OVERLAY_DEV || {
+        echo "WARNING: Overlay device $OVERLAY_DEV not found, continuing without overlay"
+        return 1
+    }
+
+    # 检查 overlay 是否已被格式化
+    current_fs=$(blkid -o value -s TYPE $OVERLAY_DEV 2>/dev/null || echo "")
+    if [ -z "$current_fs" ]; then
+        echo "Overlay device is empty, formatting as $OVERLAY_FS..."
+        mkfs.$OVERLAY_FS -F $OVERLAY_DEV || emergency_shell
+    else
+        echo "Overlay device already formatted: $current_fs"
+    fi
+
+    echo "Mounting overlay: $OVERLAY_DEV"
+    mount -t $OVERLAY_FS $OVERLAY_DEV /overlaymnt
+
+    # 创建 overlay 目录结构
+    mkdir -p /overlaymnt/upper /overlaymnt/work
+    mkdir /new_root
+    mkdir /rootmnt
+    
+    #echo "Creating overlayfs"
+    mount -t overlay overlay -o lowerdir=/rootmnt,upperdir=/overlaymnt/upper,workdir=/overlaymnt/work /new_root
+}
+###########################################################################
+
+# 主流程
+main() {
+    # 创建目录结构
+    mkdir -p /boot
+    mkdir -p /overlaymnt
+    # 解析参数
+    parse_cmdline
+    wait_for_device $BOOT_DEV || {
+        echo "boot device $BOOT_DEV not found!"
+        exec /bin/sh
+    }
+    echo "boot: $BOOT_DEV ($ROOT_FS)"
+    mount  $BOOT_DEV /boot
+        # 更新fstab（如果boot设备存在且uEnv.txt存在）
+    [ -f "/boot/uEnv.txt" ] && [ -n "$BOOT_DEV" ] && {
+        sed -i '/recover=/d' /boot/uEnv.txt
+    }
+    umount /boot
+
+    # 挂载 overlay（可选）
+    # if [ -n "$OVERLAY_DEV" ]; then
+    #     if ! mount_overlay; then
+    #         echo "Using root directly (no overlay)"
+    #     fi
+    # else
+    #     echo "No overlay specified, using root directly"
+    # fi
+    # umount /new_root
+	# umount /rootmnt
+    # 传递值让fb_menu可以挂在ovelay
+    export OVERLAY_FS OVERLAY_DEV
+    ./usr/bin/fb_menu
+    exec /bin/sh
+}
+
+# 设置错误处理
+trap emergency_shell ERR
+
+# 执行主程序
+main

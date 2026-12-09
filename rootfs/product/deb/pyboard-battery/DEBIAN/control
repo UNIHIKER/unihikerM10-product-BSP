@@ -1,0 +1,7 @@
+Package: pyboard-battery
+Version: 0.1
+Section: free
+Prioritt: optional
+Architecture: arm64
+Maintainer: Fary <feng.yang@dfrobot.com>
+Description: pythonboard battery

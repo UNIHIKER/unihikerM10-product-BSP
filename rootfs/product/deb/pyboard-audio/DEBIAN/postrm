@@ -1,0 +1,2 @@
+#!/bin/sh
+#rm -f /boot/dtbs/$(cat /boot/uEnv.txt | grep kernelversion |awk -F '=' '{print $2}')/rockchip/overlay/rockpis-amic.dtbo

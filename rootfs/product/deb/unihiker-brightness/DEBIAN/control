@@ -1,0 +1,8 @@
+Source: fzx
+Package: unihiker-brightness
+Version: 0.1
+Section: free
+Priority: optional
+Architecture:arm64 
+Maintainer:Fary <feng.yang@dfrobot.com>
+Description:设置unihiker屏幕亮度
