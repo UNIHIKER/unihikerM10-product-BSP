@@ -111,10 +111,10 @@ RK_MIRROR=aliyun ./build.sh all
 
 ```bash
 cd ~
+umask 022
 git clone --depth=1 git@github.com:UNIHIKER/unihikerM10-product-BSP.git
 cd unihikerM10-product-BSP
 git submodule update --init --recursive --depth=1
-umask 022
 ```
 
 若子模块下载中断，请在主仓库根目录重跑上面的 `git submodule update` 命令。
