@@ -107,17 +107,17 @@ RK_MIRROR=aliyun ./build.sh all
 
 ## 2. 获取源码
 
+先浅克隆主仓库，再进入仓库递归浅克隆子模块：
+
 ```bash
-git clone --recurse-submodules git@github.com:UNIHIKER/unihikerM10-product-BSP.git
+cd ~
+git clone --depth=1 git@github.com:UNIHIKER/unihikerM10-product-BSP.git
 cd unihikerM10-product-BSP
+git submodule update --init --recursive --depth=1
 umask 022
 ```
 
-亦可使用 HTTPS 克隆；子模块地址以 `.gitmodules` 为准。若 `kernel/`、`u-boot/`、`rkbin/` 为空目录，请执行：
-
-```bash
-git submodule update --init
-```
+若子模块下载中断，请在主仓库根目录重跑上面的 `git submodule update` 命令。
 
 子模块将检出主仓库所记录的提交。源码体积较大，克隆前请确认磁盘空间充足。
 
